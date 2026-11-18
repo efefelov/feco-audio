@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аудиокнига в дорогу — ФЕКО</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',sans-serif; background:#12141c; color:#e8e8ee; max-width:560px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:26px; line-height:1.25; } h1 span { color:#f5a623; }
+  .sub { color:#9aa0b0; font-size:15px; margin:10px 0 22px; }
+  .card { background:#1c1f2b; border-radius:16px; padding:20px; margin:14px 0; }
+  .tag { display:inline-block; font-size:11px; padding:3px 10px; border-radius:99px; background:#1d3a2a; color:#7be3a2; margin-bottom:8px; }
+  .card h2 { font-size:18px; margin-bottom:2px; }
+  .card .author { color:#9aa0b0; font-size:13px; margin-bottom:10px; }
+  .card .desc { font-size:14px; color:#c9cdd8; line-height:1.5; margin-bottom:10px; }
+  audio { width:100%; }
+  .cta { display:block; text-align:center; background:#f5a623; color:#12141c; font-weight:700; text-decoration:none; border-radius:14px; padding:16px; margin-top:22px; font-size:17px; }
+  .note { color:#8b91a3; font-size:12.5px; margin-top:18px; line-height:1.5; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<h1>🎧 Аудиокнига <span>в дорогу</span></h1>
+<p class="sub">Скучаешь в пробке? Послушай классику — прямо сейчас, без приложений и подписок. Нажми ▶ под обложкой.</p>
+
+<div class="card">
+  <span class="tag">А. С. Пушкин</span>
+  <h2>Сказка о золотом петушке</h2>
+  <p class="author">1806 г. · ~6 мин в полной версии</p>
+  <p class="desc">Знаменитая сказка в стихах: царь Дадон, Шамаханская царица и золотой петушок на спице.</p>
+  <audio controls preload="none" src="audio/pushkin.mp3"></audio>
+</div>
+
+<div class="card">
+  <span class="tag">И. А. Бунин</span>
+  <h2>Солнечный удар</h2>
+  <p class="author">1925 г. · ~25 мин в полной версии</p>
+  <p class="desc">История случайной встречи на волжском пароходе — одна из самых пронзительных новелл Бунина.</p>
+  <audio controls preload="none" src="audio/bunin.mp3"></audio>
+</div>
+
+<a class="cta" href="https://t.me/fecoaudioknigi" target="_blank">💬 Написать в Telegram</a>
+
+<p class="note">
+  Полные аудиокниги — от 199 ₽, файлы на руки, без подписок.<br>
+  Пишешь книги? Сделаем аудиоверсию под ключ — от 2 990 ₽: mp3 по главам, голос на выбор, файл твой.<br>
+  <span class="hidden" id="src"></span>
+</p>
+
+<script>
+  // атрибуция: запоминаем источник (какая машина/наклейка привела)
+  var s = new URLSearchParams(location.search).get('s');
+  if (s) {
+    try { localStorage.setItem('feco_audio_src', s); } catch(e) {}
+    document.getElementById('src').textContent = 'Источник: ' + s;
+    document.getElementById('src').classList.remove('hidden');
+  }
+</script>
+</body>
+</html>
